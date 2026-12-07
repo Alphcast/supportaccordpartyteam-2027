@@ -55,6 +55,8 @@ h2{text-align:center;font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;backgrou
 .card:nth-child(4) .avatar{background:linear-gradient(135deg,#ffd500,#ff6a00)}
 .card h3{font-size:1.25rem}.role{color:var(--pink);font-weight:700;font-size:.9rem}
 .card p{color:var(--muted);font-size:.92rem;margin:.5rem 0 1rem}
+.phone{display:block;width:max-content;max-width:100%;margin:.1rem auto .8rem;color:var(--blue);font-weight:800;text-decoration:none}
+.phone:hover{text-decoration:underline}
 .more{font-weight:800;color:var(--blue)}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
 .why div{border-radius:22px;padding:1.6rem;color:#fff;font-weight:600}
@@ -83,7 +85,6 @@ footer .sig{margin-top:1.2rem;font-weight:800;font-size:1.1rem}
 .act div{background:var(--surface);border-radius:20px;padding:1.3rem;box-shadow:var(--shadow);border-left:8px solid var(--orange)}
 .act div:nth-child(3n+2){border-color:var(--green)}.act div:nth-child(3n){border-color:var(--purple)}
 .act b{display:block;margin-bottom:.3rem}
-.note{margin-top:2rem;padding:1rem;border-radius:14px;background:var(--yellow);color:#2a1a00;font-weight:600;font-size:.9rem}
 .pFoot{background:linear-gradient(135deg,#1e1060,#7a2cff);color:#fff;text-align:center;padding:2rem 1.2rem calc(2rem + env(safe-area-inset-bottom,0px))}
 @media(max-width:700px){nav{display:none}}
 @media print{.page,.ribbon{display:none}}
@@ -94,7 +95,7 @@ footer .sig{margin-top:1.2rem;font-weight:800;font-size:1.1rem}
 <header><div class="head">
   <div class="org"><div class="badge"><img alt="Ibadan North and Northeast Student Alumni logo" src="logo.png"></div><div><b>Ibadan North and Northeast Student Alumni</b><small>Ibadan Indigene</small></div></div>
   <nav><a href="#team">Meet the Team</a><a href="#courtesy">Courtesy Of</a><a href="#why">Why We Support</a><a href="#greet">Our Message</a></nav>
-  <div class="org"><div class="logoSlot" id="logoSlot" title="Accord Party logo"><img alt="Accord Party logo" src="a.png"></div><b>Accord<br>Party</b></div>
+  <div class="org"><div class="logoSlot" title="Accord Party logo"><img alt="Accord Party logo" src="a.png"></div><b>Accord<br>Party</b></div>
 </div></header>
 
 <div class="hero">
@@ -133,7 +134,7 @@ footer .sig{margin-top:1.2rem;font-weight:800;font-size:1.1rem}
   <div class="sig">Ibadan North and Northeast Student Alumni<br>Headed by Oladepo Rokeeb Olayinka, President</div>
 </footer>
 
-<div class="page" id="page" aria-modal="true" role="dialog">
+<div class="page" id="page" aria-modal="true" aria-labelledby="pName" role="dialog">
   <div class="pTop"><button class="back" id="back">← Back</button>
     <div class="avatar" id="pAv"></div><h1 id="pName"></h1><div id="pRole" style="font-weight:700"></div></div>
   <div class="tabs" id="tabs"></div>
@@ -143,7 +144,6 @@ footer .sig{margin-top:1.2rem;font-weight:800;font-size:1.1rem}
 
 <script>
 /* ===== EDIT HERE: all names, text and achievements live in this one object ===== */
-const PLACEHOLDER = "Add the verified details here.";
 const TEAM = [
   { id:"odioni", name:"Oriyomi Hamzat", role:"Accord Party Governorship Candidate", icon:"👤", photo:"oriyomi.jpg",
     tag:"Governorship candidate for Oyo State in the 2027 election.",
@@ -172,7 +172,7 @@ const TEAM = [
       {t:"Humanitarian Work", d:"His public profile highlights support for vulnerable people and grassroots humanitarian action."},
       {t:"Community Development", d:"The campaign’s stated priority is responsive leadership, local empowerment and shared prosperity across Oyo Central."}],
     vision:"<b>Good Works Deserve Recognition.</b><br><br>Ambassador Shakirullah Jimoh Oran'kan, I believe that people who dedicate their time, resources, and energy to making a positive difference in society deserve to have their efforts recognised.<br><br>Positive contributions to community development, human advancement, and the wellbeing of others should never be taken for granted.<br><br>Your public activities and aspirations deserve proper attention, documentation, and professional presentation. It is important that meaningful contributions are communicated effectively so that the wider public can appreciate the people and efforts behind them.<br><br>I sincerely wish you continued progress, greater opportunities, and success in all your endeavours." },
-  { id:"courtesy1", courtesy:true, name:"OLADEPO ROKEEB OLAYINKA", role:"President, Ibadan North and Northeast Student Alumni", icon:"🌟", photo:"ROKEEB.PNG",
+  { id:"courtesy1", courtesy:true, name:"OLADEPO ROKEEB OLAYINKA", role:"President, Ibadan North and Northeast Student Alumni", phone:"07059173318", icon:"🌟", photo:"ROKEEB.PNG",
     tag:"Software, hardware and AI engineer, Mathematics graduate and alumni president.",
     about:"Oladepo Rokeeb Olayinka is a graduate of Tai Solarin University of Education and President of the Ibadan North and Northeast Student Alumni. He studied Mathematics and combines software engineering, hardware expertise and artificial intelligence with a passion for teaching and community development.",
     done:[
@@ -207,11 +207,10 @@ const TEAM = [
 ];
 /* ================================================================================ */
 const $ = s => document.querySelector(s);
-const photos = {};
+let activeProfileId = null, returnFocus = null;
 
 function avatarHTML(p){
-  const source = photos[p.id] || p.photo;
-  return source ? `<img alt="${p.name}" src="${source}">` : p.icon;
+  return p.photo ? `<img alt="${p.name}" src="${p.photo}">` : p.icon;
 }
 
 function renderGrid(){
@@ -219,15 +218,18 @@ function renderGrid(){
     <div class="card" tabindex="0" role="button" data-id="${p.id}" aria-label="Open ${p.name}">
       <div class="avatar">${avatarHTML(p)}</div>
       <h3>${p.name}</h3><div class="role">${p.role}</div>
-      <p>${p.tag}</p><span class="more">View full page →</span>
+      <p>${p.tag}</p>${p.phone ? `<a class="phone" href="tel:${p.phone}">Call: ${p.phone}</a>` : ""}<span class="more">View full page →</span>
     </div>`;
   $("#grid").innerHTML = TEAM.filter(p => !p.courtesy).map(card).join("");
   $("#grid2").innerHTML = TEAM.filter(p => p.courtesy).map(card).join("");
 }
 
-function openProfile(id){
+function openProfile(id, trigger = null, updateHistory = true){
   const p = TEAM.find(x => x.id === id); if(!p) return;
-  $("#pAv").innerHTML = avatarHTML(p); $("#pName").textContent = p.name; $("#pRole").textContent = p.role;
+  if(!$("#page").classList.contains("open")) returnFocus = trigger || document.querySelector(`.card[data-id="${id}"]`);
+  activeProfileId = id;
+  $("#pAv").innerHTML = avatarHTML(p); $("#pName").textContent = p.name;
+  $("#pRole").innerHTML = `${p.role}${p.phone ? `<br><a style="color:#fff" href="tel:${p.phone}">Call: ${p.phone}</a>` : ""}`;
   const tabs = {about:"About", done:"What They’ve Done", vision:"Vision"};
   const show = key => {
     $("#tabs").innerHTML = Object.entries(tabs).map(([k,v]) => `<button class="tab ${k===key?"on":""}" data-tab="${k}">${v}</button>`).join("");
@@ -238,21 +240,54 @@ function openProfile(id){
   };
   show("about"); $("#tabs").onclick = e => { const t = e.target.closest("[data-tab]"); if(t) show(t.dataset.tab); };
   $("#page").classList.add("open"); $("#page").scrollTop = 0; document.body.style.overflow = "hidden";
-  if(location.hash !== "#"+id) history.replaceState(null,"","#"+id);
+  $("#back").focus();
+  if(updateHistory && location.hash !== "#"+id) history.pushState({...history.state, supportProfileId:id},"","#"+id);
 }
-function closeProfile(){ $("#page").classList.remove("open"); document.body.style.overflow = ""; history.replaceState(null,"","#team"); }
+function closeProfile(fromHistory = false){
+  if(!$("#page").classList.contains("open")) return;
+  if(!fromHistory && history.state?.supportProfileId === activeProfileId){ history.back(); return; }
+  $("#page").classList.remove("open"); document.body.style.overflow = "";
+  if(!fromHistory) history.replaceState(history.state,"","#team");
+  activeProfileId = null;
+  if(returnFocus?.isConnected) returnFocus.focus();
+  returnFocus = null;
+}
 
 document.addEventListener("click", e => {
-  const c = e.target.closest(".card"); if(c) openProfile(c.dataset.id);
+  const c = e.target.closest(".card"); if(c) openProfile(c.dataset.id, c);
 });
-document.addEventListener("keydown", e => { if(e.key==="Enter"){ const c=e.target.closest(".card"); if(c&&e.target===c) openProfile(c.dataset.id); }});
+document.addEventListener("keydown", e => {
+  const card = e.target.closest(".card");
+  if(card && e.target === card && (e.key === "Enter" || e.key === " ")){
+    e.preventDefault(); openProfile(card.dataset.id, card); return;
+  }
+  if(e.key === "Escape" && $("#page").classList.contains("open")){ closeProfile(); return; }
+  if(e.key !== "Tab" || !$("#page").classList.contains("open")) return;
+  const focusable = [...$("#page").querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if(!first || !last) return;
+  if(!$("#page").contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+  else if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+});
+window.addEventListener("popstate", () => {
+  const id = history.state?.supportProfileId;
+  if(id && TEAM.some(p => p.id === id)) openProfile(id, null, false);
+  else closeProfile(true);
+});
+window.addEventListener("hashchange", () => {
+  const id = location.hash.slice(1);
+  if(TEAM.some(p => p.id === id)){
+    history.replaceState({...history.state, supportProfileId:id},"",location.href);
+    openProfile(id, null, false);
+  } else closeProfile(true);
+});
 $("#back").onclick = closeProfile;
-document.addEventListener("keydown", e => { if(e.key==="Escape") closeProfile(); });
 
 
 
 renderGrid();
-const h = location.hash.slice(1); if(TEAM.some(p => p.id === h)) openProfile(h);
+const h = location.hash.slice(1); if(TEAM.some(p => p.id === h)) openProfile(h, null, false);
 </script>
 </body>
 </html>

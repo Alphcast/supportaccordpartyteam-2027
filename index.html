@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support Oriyomi Hamzat – Accord Party 2027</title>
+<style>
+:root{
+  --bg:#fffaf0; --surface:#ffffff; --text:#1c1440; --muted:#5a5280;
+  --orange:#ff6a00; --pink:#ff1f8e; --blue:#1e6bff; --green:#00c26e; --yellow:#ffd500; --purple:#7a2cff;
+  --grad:linear-gradient(120deg,var(--orange),var(--pink) 50%,var(--purple));
+  --grad2:linear-gradient(120deg,var(--green),var(--blue));
+  --shadow:0 12px 30px rgba(122,44,255,.18);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16103a;--surface:#241a57;--text:#fff8e8;--muted:#cfc6f5;--shadow:0 12px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#16103a;--surface:#241a57;--text:#fff8e8;--muted:#cfc6f5;--shadow:0 12px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:"Poppins","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.ribbon{background:var(--grad);color:#fff;font-weight:700;text-align:center;padding:.55rem 1rem;font-size:.9rem;letter-spacing:.04em}
+header{background:var(--surface);box-shadow:0 4px 18px rgba(0,0,0,.08);position:sticky;top:0;z-index:20}
+.head{max-width:1150px;margin:auto;padding:.8rem 1.2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+.org{display:flex;align-items:center;gap:.8rem}
+.badge{width:54px;height:54px;border-radius:50%;background:var(--surface);display:grid;place-items:center;overflow:hidden;flex:none}
+.badge img{width:100%;height:100%;object-fit:contain}
+.org b{display:block;font-size:1.05rem;line-height:1.2}.org small{color:var(--muted);font-weight:600}
+nav{display:flex;gap:1.1rem;font-weight:600;font-size:.95rem}
+nav a{color:var(--text);text-decoration:none}nav a:hover{color:var(--pink)}
+.logoSlot{width:64px;height:64px;border-radius:14px;border:3px solid var(--green);background:var(--surface);display:grid;place-items:center;overflow:hidden;text-align:center;font-size:.62rem;font-weight:800;color:var(--green);flex:none}
+.logoSlot img{width:100%;height:100%;object-fit:contain}
+.hero{position:relative;text-align:center;padding:4.5rem 1.2rem 5rem;color:#fff;background:linear-gradient(135deg,#ff6a00,#ff1f8e 45%,#7a2cff 80%,#1e6bff);overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.35}
+.hero:before{width:380px;height:380px;background:var(--yellow);top:-140px;left:-100px}
+.hero:after{width:300px;height:300px;background:var(--green);bottom:-120px;right:-60px}
+.hero>*{position:relative;z-index:1}
+.pill{display:inline-block;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.7);padding:.4rem 1.1rem;border-radius:99px;font-weight:700;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2rem,6vw,4.2rem);line-height:1.1;font-weight:900;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero h1 span{color:var(--yellow)}
+.hero p{max-width:720px;margin:1.2rem auto 2rem;font-size:1.15rem}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:800;padding:.9rem 2rem;border-radius:99px;background:var(--yellow);color:#2a1a00;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .2s}
+.btn:hover{transform:translateY(-3px) scale(1.04)}
+.year{margin-top:2rem;font-size:clamp(3rem,10vw,6rem);font-weight:900;color:transparent;-webkit-text-stroke:2px #fff;letter-spacing:.1em}
+section{max-width:1150px;margin:auto;padding:4rem 1.2rem}
+h2{text-align:center;font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--muted);margin:.5rem auto 2.5rem;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.6rem}
+.card{background:var(--surface);border-radius:24px;padding:1.6rem 1.2rem;text-align:center;box-shadow:var(--shadow);cursor:pointer;border:3px solid transparent;transition:.25s;position:relative}
+.card:hover,.card:focus-visible{transform:translateY(-8px) rotate(-1deg);border-color:var(--pink);outline:0}
+.avatar{width:150px;height:150px;border-radius:50%;margin:0 auto 1rem;display:grid;place-items:center;font-size:4rem;color:#fff;overflow:hidden;border:6px solid var(--yellow);position:relative}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.card:nth-child(1) .avatar{background:linear-gradient(135deg,#ff6a00,#ff1f8e)}
+.card:nth-child(2) .avatar{background:linear-gradient(135deg,#00c26e,#1e6bff)}
+.card:nth-child(3) .avatar{background:linear-gradient(135deg,#7a2cff,#ff1f8e)}
+.card:nth-child(4) .avatar{background:linear-gradient(135deg,#ffd500,#ff6a00)}
+.card h3{font-size:1.25rem}.role{color:var(--pink);font-weight:700;font-size:.9rem}
+.card p{color:var(--muted);font-size:.92rem;margin:.5rem 0 1rem}
+.more{font-weight:800;color:var(--blue)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+.why div{border-radius:22px;padding:1.6rem;color:#fff;font-weight:600}
+.why div:nth-child(1){background:linear-gradient(135deg,#ff6a00,#ff1f8e)}
+.why div:nth-child(2){background:linear-gradient(135deg,#00c26e,#1e6bff)}
+.why div:nth-child(3){background:linear-gradient(135deg,#7a2cff,#ff1f8e)}
+.why b{display:block;font-size:1.3rem;margin-bottom:.4rem}
+.why i{font-size:2.2rem;font-style:normal}
+footer{background:linear-gradient(135deg,#1e1060,#7a2cff);color:#fff;text-align:center;padding:3rem 1.2rem calc(2rem + env(safe-area-inset-bottom,0px))}
+footer h3{font-size:1.5rem;color:var(--yellow)}footer p{max-width:700px;margin:.8rem auto}
+footer .sig{margin-top:1.2rem;font-weight:800;font-size:1.1rem}
+/* profile page overlay */
+.page{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none;animation:in .35s ease}
+.page.open{display:block}
+@keyframes in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.pTop{background:var(--grad);color:#fff;padding:calc(1rem + env(safe-area-inset-top,0px)) 1.2rem 5rem;text-align:center}
+.back{position:absolute;left:1rem;top:calc(1rem + env(safe-area-inset-top,0px));background:#fff;color:var(--pink);border:0;border-radius:99px;padding:.6rem 1.2rem;font-weight:800;cursor:pointer}
+.pTop .avatar{width:170px;height:170px;margin-top:3rem;background:rgba(255,255,255,.25)}
+.pTop h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:900}
+.tabs{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:-2.2rem 1rem 0;position:relative}
+.tab{border:0;cursor:pointer;font:inherit;font-weight:800;padding:.8rem 1.5rem;border-radius:99px;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.tab.on{background:var(--grad2);color:#fff}
+.pBody{max-width:900px;margin:auto;padding:2.5rem 1.2rem 4rem}
+.pBody h2{text-align:left;margin-bottom:1rem}
+.act{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.act div{background:var(--surface);border-radius:20px;padding:1.3rem;box-shadow:var(--shadow);border-left:8px solid var(--orange)}
+.act div:nth-child(3n+2){border-color:var(--green)}.act div:nth-child(3n){border-color:var(--purple)}
+.act b{display:block;margin-bottom:.3rem}
+.note{margin-top:2rem;padding:1rem;border-radius:14px;background:var(--yellow);color:#2a1a00;font-weight:600;font-size:.9rem}
+.pFoot{background:linear-gradient(135deg,#1e1060,#7a2cff);color:#fff;text-align:center;padding:2rem 1.2rem calc(2rem + env(safe-area-inset-bottom,0px))}
+@media(max-width:700px){nav{display:none}}
+@media print{.page,.ribbon{display:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">IBADAN NORTH AND NORTHEAST STUDENT ALUMNI · SUPPORTING ORIYOMI HAMZAT &amp; ALL ACCORD PARTY CANDIDATES</div>
+<header><div class="head">
+  <div class="org"><div class="badge"><img alt="Ibadan North and Northeast Student Alumni logo" src="logo.png"></div><div><b>Ibadan North and Northeast Student Alumni</b><small>Ibadan Indigene</small></div></div>
+  <nav><a href="#team">Meet the Team</a><a href="#courtesy">Courtesy Of</a><a href="#why">Why We Support</a><a href="#greet">Our Message</a></nav>
+  <div class="org"><div class="logoSlot" id="logoSlot" title="Accord Party logo"><img alt="Accord Party logo" src="a.png"></div><b>Accord<br>Party</b></div>
+</div></header>
+
+<div class="hero">
+  <span class="pill">🗳️ Campaign 2027 · Accord Party</span>
+  <h1>We Stand With <span>Oriyomi Hamzat</span><br>&amp; The Accord Party Team</h1>
+  <p>The Ibadan North and Northeast Student Alumni proudly supports Oriyomi Hamzat and all Accord Party candidates because true leadership is measured by impact in people's lives, not by money or the number of people one has.</p>
+  <a class="btn" href="#team">Meet The Team ↓</a>
+  <div class="year">2027</div>
+</div>
+
+<section id="team">
+  <h2>Meet The Team</h2>
+  <p class="sub">Tap any picture to open a full page about their service to our society.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="courtesy">
+  <h2>Courtesy Of</h2>
+  <p class="sub">With thanks to the people and groups who made this campaign possible. Tap a picture to read more.</p>
+  <div class="grid" id="grid2"></div>
+</section>
+
+<section id="why">
+  <h2>Why We Support</h2>
+  <p class="sub">Three reasons the alumni community is rallying behind this team.</p>
+  <div class="why">
+    <div><i>🎓</i><b>Youth &amp; Education</b>Backing leaders who invest in students and graduates.</div>
+    <div><i>🤝</i><b>Service to Society</b>Standing with people known for showing up for communities.</div>
+    <div><i>🌅</i><b>A Brighter Ibadan</b>Working together for a better future for Ibadan North and Northeast.</div>
+  </div>
+</section>
+
+<footer id="greet">
+  <h3>A Message From Our Alumni</h3>
+  <p>Ibadan North and Northeast Student Alumni greets Oriyomi Hamzat and all Accord Party candidates. We support leaders whose lives and service demonstrate real impact: lifting people, strengthening communities and changing Nigeria for the better.</p>
+  <div class="sig">Ibadan North and Northeast Student Alumni<br>Headed by Oladepo Rokeeb Olayinka, President</div>
+</footer>
+
+<div class="page" id="page" aria-modal="true" role="dialog">
+  <div class="pTop"><button class="back" id="back">← Back</button>
+    <div class="avatar" id="pAv"></div><h1 id="pName"></h1><div id="pRole" style="font-weight:700"></div></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="pBody" id="pBody"></div>
+  <div class="pFoot"><b>Ibadan North and Northeast Student Alumni</b>, headed by Oladepo Rokeeb Olayinka (President), greets you and supports you for the 2027 election.</div>
+</div>
+
+<script>
+/* ===== EDIT HERE: all names, text and achievements live in this one object ===== */
+const PLACEHOLDER = "Add the verified details here.";
+const TEAM = [
+  { id:"odioni", name:"Oriyomi Hamzat", role:"Accord Party Governorship Candidate", icon:"👤", photo:"oriyomi.jpg",
+    tag:"Governorship candidate for Oyo State in the 2027 election.",
+    about:"Oriyomi Abdulrahman Hamzat is a Nigerian media personality and the Accord Party’s governorship candidate for Oyo State in the 2027 general election. Public campaign materials identify him as a leading advocate for youth empowerment and development in Oyo State.",
+    done:[
+      {t:"2027 Candidacy", d:"Accord Party governorship candidate for Oyo State."},
+      {t:"Humanitarian Support", d:"Campaign records describe direct food, clothing and medical support for vulnerable families across Oyo State."},
+      {t:"Education & Youth", d:"Reported programmes include scholarships, skills training, startup grants and trade apprenticeships for young people."},
+      {t:"Community Healthcare", d:"Campaign information highlights free medical camps, medicines and health screenings for communities."}],
+    vision:"<b>Your Impact Is Not Going Unnoticed, Sir.</b><br><br>Alhaji Dr. Oriyomi Hamzat, your contributions to society, especially your humanitarian efforts, advocacy for the less privileged, support for vulnerable people, and commitment to giving ordinary citizens a voice, deserve recognition.<br><br>Through your broadcasting career and humanitarian initiatives, you have demonstrated that leadership is not just about occupying a position but about touching lives and standing up for people who need to be heard.<br><br>Your efforts in promoting justice, supporting vulnerable families, and empowering young people have continued to attract attention. These contributions are not going unnoticed.<br><br>As you pursue your vision for Oyo State, I believe your journey, achievements, and aspirations deserve to be documented and communicated professionally so that more people can appreciate the work behind your public service.<br><br>I sincerely wish you continued success, strength, and greater accomplishments, Sir." },
+  { id:"mascot", name:"Olaleye Kameel Olatuniji", role:"Accord Party Candidate · Ibadan North Federal Constituency", icon:"🦁", photo:"mascot.png",
+    tag:"Accord Party House of Representatives nominee for Ibadan North.",
+    about:"Olaleye Kameel Olatuniji is listed by INEC and Nigerian election records as the Accord Party candidate for the House of Representatives in the Ibadan North Federal Constituency for 2027.",
+    done:[
+      {t:"Ibadan North Representation", d:"Seeking to represent Ibadan North in the House of Representatives and bring constituency needs to national attention."},
+      {t:"Political Party", d:"Accord Party (A)."},
+      {t:"Public Record", d:"INEC candidate records list FSLC, SSCE and HND qualifications."},
+      {t:"Community Focus", d:"His campaign platform prioritises grassroots representation, education, livelihoods and community development."}],
+    vision:"<b>Your Commitment to Representation Deserves Recognition, Sir.</b><br><br>Honourable Olaleye Kameel Olatunji (Mascot), your decision to pursue representation at the Federal House of Representatives reflects an ambition to contribute to the development and progress of your people.<br><br>Public service requires dedication, vision, courage, and a genuine understanding of the needs of the people.<br><br>Your aspiration presents an opportunity to build stronger connections with communities, amplify the concerns of ordinary citizens, and contribute meaningfully to conversations about development, opportunities, youth empowerment, and better representation.<br><br>I believe that every serious public aspiration deserves proper visibility and professional communication. Your vision, activities, engagements, and contributions should be documented and presented in a way that allows more people to understand your commitment.<br><br>I wish you wisdom, strength, and success in your political journey, Sir." },
+  { id:"member1", name:"Ambassador Shakirullah Jimoh Oran'kan", role:"Accord Party Senatorial Candidate · Oyo Central", icon:"🧑🏾", photo:"jimoh.png",
+    tag:"Accord Party candidate for Oyo Central Senatorial District.",
+    about:"Ambassador Shakirullah Jimoh Oran'kan is identified in public election records and Accord Party campaign materials as the senatorial candidate for Oyo Central. He is presented by his campaign profile as a diplomat, humanitarian and grassroots leader.",
+    done:[
+      {t:"Senatorial Candidacy", d:"Accord Party candidate for Oyo Central Senatorial District in 2027."},
+      {t:"Diplomatic Service", d:"Campaign materials present him as an ambassador and public representative committed to community engagement."},
+      {t:"Humanitarian Work", d:"His public profile highlights support for vulnerable people and grassroots humanitarian action."},
+      {t:"Community Development", d:"The campaign’s stated priority is responsive leadership, local empowerment and shared prosperity across Oyo Central."}],
+    vision:"<b>Good Works Deserve Recognition.</b><br><br>Ambassador Shakirullah Jimoh Oran'kan, I believe that people who dedicate their time, resources, and energy to making a positive difference in society deserve to have their efforts recognised.<br><br>Positive contributions to community development, human advancement, and the wellbeing of others should never be taken for granted.<br><br>Your public activities and aspirations deserve proper attention, documentation, and professional presentation. It is important that meaningful contributions are communicated effectively so that the wider public can appreciate the people and efforts behind them.<br><br>I sincerely wish you continued progress, greater opportunities, and success in all your endeavours." },
+  { id:"courtesy1", courtesy:true, name:"OLADEPO ROKEEB OLAYINKA", role:"President, Ibadan North and Northeast Student Alumni", icon:"🌟", photo:"ROKEEB.PNG",
+    tag:"Software, hardware and AI engineer, Mathematics graduate and alumni president.",
+    about:"Oladepo Rokeeb Olayinka is a graduate of Tai Solarin University of Education and President of the Ibadan North and Northeast Student Alumni. He studied Mathematics and combines software engineering, hardware expertise and artificial intelligence with a passion for teaching and community development.",
+    done:[
+      {t:"Mathematics Education", d:"A passionate mathematics tutor who has taught students preparing for WAEC, JAMB and NECO."},
+      {t:"Student Impact", d:"Supported more than 300 students through examination tutorials and academic guidance."},
+      {t:"Technology Training", d:"Trained fellow corps members in software development and the practical use of AI to promote businesses."},
+      {t:"Digital Business Training", d:"Taught fellows how to plan and run social media advertisements on TikTok, Facebook and Instagram."},
+      {t:"Leadership", d:"Serves as President of the Ibadan North and Northeast Student Alumni."},
+      {t:"University Education", d:"Graduated from Tai Solarin University of Education, where he studied Mathematics."}],
+    vision:"Empowering young people through mathematics, technology and digital skills, while helping them build the confidence and opportunities needed to succeed." },
+  { id:"courtesy2", courtesy:true, name:"AGOLUAJE FODILLULAH OMOGBOLAHAN", role:"General Secretary, Ibadan North and Northeast Student Alumni", icon:"🤝", photo:"SAN.png",
+    tag:"General Secretary, Agricultural Culture Science graduate and community builder.",
+    about:"Agoluaje Fodillulah Omogbolahan is a graduate of Tai Solarin University of Education and the General Secretary of the Ibadan North and Northeast Student Alumni. He studied Agricultural Culture Science and brings an informed interest in agriculture, food security and the development of young people to his service.",
+    done:[
+      {t:"Alumni Leadership", d:"Serves as General Secretary of the Ibadan North and Northeast Student Alumni."},
+      {t:"University Education", d:"Graduated from Tai Solarin University of Education."},
+      {t:"Academic Background", d:"Studied Agricultural Culture Science and applies an informed interest in sustainable development."},
+      {t:"Student Support", d:"Promotes unity, opportunities and academic growth among alumni and students."},
+      {t:"Community Engagement", d:"Supports alumni programmes that strengthen community participation and youth advancement."},
+      {t:"Campaign Support", d:"Contributes to the coordination and progress of the Accord Party campaign community."}],
+    vision:"Building a united, productive alumni community that promotes agricultural knowledge, education and opportunities for young people." },
+  { id:"courtesy3", courtesy:true, name:"ISHOLA ABDULAZEEZ KEHINDE", role:"PRO, Ibadan North and Northeast Student Alumni", icon:"🎉", photo:"BRO.jpeg",
+    tag:"Public Relations Officer, University of Ilorin graduate and committed campaign supporter.",
+    about:"Ishola Abdulazeez Kehinde is the Public Relations Officer of the Ibadan North and Northeast Student Alumni. He studied Banking and Finance at the University of Ilorin and uses his communication skills to build strong relationships among institutions, students and the wider community.",
+    done:[
+      {t:"Public Relations", d:"Serves as PRO of the Ibadan North and Northeast Student Alumni, providing communication, public engagement and organisational support."},
+      {t:"Academic Qualification", d:"Graduated with a Banking and Finance background from the University of Ilorin."},
+      {t:"Campaign Communications", d:"Helps present campaign messages clearly, professionally and in ways that connect with the public."},
+      {t:"Community Relations", d:"Promotes cooperation, responsible communication and positive engagement across the alumni community."},
+      {t:"Campaign Support", d:"Stands firmly with the Accord Party candidates and the goals of the Ibadan North and Northeast Student Alumni."}],
+    vision:"Using communication, integrity and strong relationships to amplify student voices and support progress across the community." }
+];
+/* ================================================================================ */
+const $ = s => document.querySelector(s);
+const photos = {};
+
+function avatarHTML(p){
+  const source = photos[p.id] || p.photo;
+  return source ? `<img alt="${p.name}" src="${source}">` : p.icon;
+}
+
+function renderGrid(){
+  const card = p => `
+    <div class="card" tabindex="0" role="button" data-id="${p.id}" aria-label="Open ${p.name}">
+      <div class="avatar">${avatarHTML(p)}</div>
+      <h3>${p.name}</h3><div class="role">${p.role}</div>
+      <p>${p.tag}</p><span class="more">View full page →</span>
+    </div>`;
+  $("#grid").innerHTML = TEAM.filter(p => !p.courtesy).map(card).join("");
+  $("#grid2").innerHTML = TEAM.filter(p => p.courtesy).map(card).join("");
+}
+
+function openProfile(id){
+  const p = TEAM.find(x => x.id === id); if(!p) return;
+  $("#pAv").innerHTML = avatarHTML(p); $("#pName").textContent = p.name; $("#pRole").textContent = p.role;
+  const tabs = {about:"About", done:"What They’ve Done", vision:"Vision"};
+  const show = key => {
+    $("#tabs").innerHTML = Object.entries(tabs).map(([k,v]) => `<button class="tab ${k===key?"on":""}" data-tab="${k}">${v}</button>`).join("");
+    $("#pBody").innerHTML =
+      key==="about" ? `<h2>About ${p.name}</h2><p>${p.about}</p>` :
+      key==="vision" ? `<h2>Vision for the People</h2><p>${p.vision}</p>` :
+      `<h2>Service to Society</h2><div class="act">${p.done.map(a=>`<div><b>${a.t}</b>${a.d}</div>`).join("")}</div>`;
+  };
+  show("about"); $("#tabs").onclick = e => { const t = e.target.closest("[data-tab]"); if(t) show(t.dataset.tab); };
+  $("#page").classList.add("open"); $("#page").scrollTop = 0; document.body.style.overflow = "hidden";
+  if(location.hash !== "#"+id) history.replaceState(null,"","#"+id);
+}
+function closeProfile(){ $("#page").classList.remove("open"); document.body.style.overflow = ""; history.replaceState(null,"","#team"); }
+
+document.addEventListener("click", e => {
+  const c = e.target.closest(".card"); if(c) openProfile(c.dataset.id);
+});
+document.addEventListener("keydown", e => { if(e.key==="Enter"){ const c=e.target.closest(".card"); if(c&&e.target===c) openProfile(c.dataset.id); }});
+$("#back").onclick = closeProfile;
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeProfile(); });
+
+
+
+renderGrid();
+const h = location.hash.slice(1); if(TEAM.some(p => p.id === h)) openProfile(h);
+</script>
+</body>
+</html>
